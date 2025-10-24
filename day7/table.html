@@ -1,0 +1,41 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link
+    <table id="employeeTable" border="1">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Position</th>
+      <th>Salary</th>
+    </tr>
+  </thead>
+</table>
+
+</head>
+<body>
+    
+
+function displayEmployees(employeeList) {
+  const tbody = document.querySelector("#employeeTable tbody");
+  tbody.innerHTML = ""; // Clear previous rows
+
+  employeeList.forEach(emp => {
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td>${emp.name}</td>
+      <td>${emp.position}</td>
+      <td>$${emp.salary.toFixed(2)}</td>
+    `;
+
+    tbody.appendChild(row);
+  });
+}
+
+// Call the display function
+displayEmployees(employees);
+</body>
+</html>
